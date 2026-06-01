@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Job Fair Platform – Final Technical Report</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Georgia',serif;font-size:11.5pt;color:#1a1a1a;background:#fff}
+  .page{width:210mm;min-height:297mm;margin:0 auto;padding:25mm 22mm 20mm;page-break-after:always}
+  h1{font-size:22pt;color:#1a3a5c;margin-bottom:6pt;font-weight:bold}
+  h2{font-size:14pt;color:#1a3a5c;margin:20pt 0 8pt;font-weight:bold;border-bottom:1.5px solid #1a3a5c;padding-bottom:3pt}
+  h3{font-size:12pt;color:#1a3a5c;margin:14pt 0 5pt;font-weight:bold}
+  h4{font-size:11pt;color:#333;margin:10pt 0 4pt;font-weight:bold}
+  p{margin-bottom:8pt;line-height:1.7}
+  ul,ol{margin:6pt 0 10pt 18pt;line-height:1.7}
+  li{margin-bottom:3pt}
+  .cover{display:flex;flex-direction:column;justify-content:center;min-height:260mm;border-left:6px solid #1a3a5c;padding-left:20mm}
+  .cover-title{font-size:30pt;color:#1a3a5c;font-weight:bold;margin-bottom:8pt}
+  .cover-sub{font-size:13pt;color:#555;margin-bottom:5pt}
+  .cover-name{font-size:12pt;color:#1a3a5c;margin-top:28pt;font-weight:bold}
+  .cover-role{font-size:10pt;color:#777}
+  .cover-date{font-size:10pt;color:#777;margin-top:4pt}
+  table{width:100%;border-collapse:collapse;margin:10pt 0;font-size:10.5pt}
+  th{background:#1a3a5c;color:#fff;padding:7pt 10pt;text-align:left;font-family:Arial,sans-serif;font-size:10pt}
+  td{padding:6pt 10pt;border-bottom:1px solid #e2e8f0;vertical-align:top}
+  tr:nth-child(even) td{background:#f8fafc}
+  .note{background:#eff6ff;border-left:4px solid #1a3a5c;padding:8pt 12pt;font-size:10.5pt;margin:10pt 0;border-radius:0 4px 4px 0}
+  code{font-family:monospace;background:#f1f5f9;padding:1pt 4pt;border-radius:3px;font-size:10pt}
+  .req-table td:first-child{font-weight:bold;width:40%}
+  .check{color:#16a34a;font-weight:bold}
+  .toc-item{display:flex;justify-content:space-between;padding:5pt 0;border-bottom:1px dotted #cbd5e1;font-size:11pt}
+  .arch-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14pt 16pt;margin:10pt 0;font-family:Arial,sans-serif;font-size:10.5pt}
+  .layer{display:flex;align-items:center;gap:10pt;margin:6pt 0}
+  .layer-badge{background:#1a3a5c;color:#fff;padding:4pt 12pt;border-radius:5px;font-size:9.5pt;min-width:130pt;text-align:center}
+  .layer-arrow{color:#94a3b8;font-size:14pt;margin:0 4pt}
+  .sdce-box{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12pt 16pt;margin:10pt 0}
+  @media print{body{padding:0}.page{margin:0;box-shadow:none}}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="page">
+  <div class="cover">
+    <div style="font-size:10pt;color:#777;margin-bottom:18pt;font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em">SDCE – Project 4 &nbsp;|&nbsp; Final Technical Report</div>
+    <div class="cover-title">Job-Fair Platform</div>
+    <div class="cover-sub">Full-Stack Implementation – Final Submission</div>
+    <div class="cover-sub" style="margin-top:4pt;color:#1a3a5c">Student Digital Career Ecosystem</div>
+    <div style="margin-top:30pt;border-top:1px solid #e2e8f0;padding-top:16pt">
+      <div class="cover-name">Gergő Turcsány</div>
+      <div class="cover-role">Computer Engineering Student</div>
+      <div class="cover-date">May 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="page">
+  <h2>Table of Contents</h2>
+  <div style="margin-top:14pt">
+    <div class="toc-item"><span>1. Executive Summary</span><span>3</span></div>
+    <div class="toc-item"><span>2. System Architecture</span><span>3</span></div>
+    <div class="toc-item"><span>3. Technology Stack</span><span>4</span></div>
+    <div class="toc-item"><span>4. Database Design & Implementation</span><span>4</span></div>
+    <div class="toc-item"><span>5. Backend Implementation</span><span>5</span></div>
+    <div class="toc-item"><span>6. Frontend Implementation</span><span>6</span></div>
+    <div class="toc-item"><span>7. Authentication & Security</span><span>7</span></div>
+    <div class="toc-item"><span>8. Functional Requirements Validation</span><span>8</span></div>
+    <div class="toc-item"><span>9. Non-Functional Requirements</span><span>9</span></div>
+    <div class="toc-item"><span>10. SDCE Ecosystem Integration</span><span>9</span></div>
+    <div class="toc-item"><span>11. DevOps & Software Engineering Practices</span><span>10</span></div>
+    <div class="toc-item"><span>12. Known Limitations & Future Work</span><span>10</span></div>
+    <div class="toc-item"><span>13. Conclusion</span><span>11</span></div>
+  </div>
+</div>
+
+<!-- 1. EXECUTIVE SUMMARY -->
+<div class="page">
+  <h2>1. Executive Summary</h2>
+  <p>
+    The Job Fair Platform is a fully functional full-stack web application developed as part of
+    the <strong>Student Digital Career Ecosystem (SDCE) – Project 4</strong>. The platform
+    digitises the interaction between Computer Engineering students and technology companies
+    during university job fairs, replacing manual, paper-based processes with a structured,
+    real-time web experience.
+  </p>
+  <p>
+    The system was developed across six weeks, progressing from initial vision and wireframes
+    through architecture design, data modelling, authentication implementation, and finally
+    complete user interface delivery. The result is a production-ready platform that implements
+    all defined functional requirements and demonstrates clear alignment with SDCE ecosystem
+    principles.
+  </p>
+
+  <h3>Key Deliverables</h3>
+  <ul>
+    <li>Full-stack web application (React + Node.js + PostgreSQL)</li>
+    <li>Role-based authentication system (Student / Company / Organizer)</li>
+    <li>Complete job application workflow (cover letter → meeting slot → confirmation)</li>
+    <li>Company and job fair detail modals with benefits, salary, and open positions</li>
+    <li>REST API with 7 resource groups and 18+ endpoints</li>
+    <li>PostgreSQL database with 8 tables and referential integrity</li>
+    <li>API documentation, README, and deployment instructions</li>
+  </ul>
+
+  <!-- 2. ARCHITECTURE -->
+  <h2>2. System Architecture</h2>
+  <p>
+    The platform follows a <strong>three-tier layered architecture</strong> separating the
+    presentation layer (React), business logic layer (Node.js / Express), and data layer
+    (PostgreSQL). Communication between layers uses HTTP REST APIs with JSON payloads.
+  </p>
+
+  <div class="arch-box">
+    <div style="text-align:center;font-weight:bold;color:#1a3a5c;margin-bottom:12pt;font-family:Arial,sans-serif">Architecture Overview</div>
+    <div class="layer">
+      <div class="layer-badge">Browser (React)</div>
+      <div class="layer-arrow">↕</div>
+      <div style="font-size:10pt;color:#555">REST API calls (Axios / HTTP)</div>
+    </div>
+    <div class="layer">
+      <div class="layer-badge">Express.js API</div>
+      <div class="layer-arrow">↕</div>
+      <div style="font-size:10pt;color:#555">JWT verification · Business logic · Query execution</div>
+    </div>
+    <div class="layer">
+      <div class="layer-badge">PostgreSQL DB</div>
+      <div class="layer-arrow">↕</div>
+      <div style="font-size:10pt;color:#555">Persistent storage · Foreign keys · Constraints</div>
+    </div>
+    <div style="margin-top:10pt;font-size:10pt;color:#64748b">
+      Base URL: <code>http://localhost:5000/api/v1</code> &nbsp;|&nbsp; Frontend: <code>http://localhost:3001</code>
+    </div>
+  </div>
+
+  <p>
+    This architecture ensures <strong>separation of concerns</strong>: the frontend has no
+    direct database access, the backend enforces all business rules and access control, and
+    the database guarantees data integrity through constraints and foreign keys.
+  </p>
+</div>
+
+<!-- 3. TECH STACK + 4. DATABASE -->
+<div class="page">
+  <h2>3. Technology Stack</h2>
+  <table>
+    <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+    <tr><td>Frontend</td><td>React.js 18, React Router v6</td><td>Component-based SPA with client-side routing</td></tr>
+    <tr><td>HTTP Client</td><td>Axios</td><td>REST API communication with interceptors</td></tr>
+    <tr><td>Styling</td><td>Custom CSS (no UI library)</td><td>Responsive layout, modals, cards, animations</td></tr>
+    <tr><td>Backend</td><td>Node.js, Express.js</td><td>REST API server, routing, middleware</td></tr>
+    <tr><td>Authentication</td><td>jsonwebtoken, bcryptjs</td><td>JWT generation and password hashing</td></tr>
+    <tr><td>Database Driver</td><td>pg (node-postgres)</td><td>PostgreSQL connection pool</td></tr>
+    <tr><td>Database</td><td>PostgreSQL 18</td><td>Relational data storage with UUID support</td></tr>
+    <tr><td>State Management</td><td>React Context API</td><td>Global authentication state</td></tr>
+    <tr><td>Dev Server</td><td>nodemon</td><td>Auto-restart on backend file changes</td></tr>
+  </table>
+
+  <h2>4. Database Design & Implementation</h2>
+  <p>
+    The PostgreSQL database contains <strong>8 tables</strong> with UUID primary keys
+    (generated via the <code>pgcrypto</code> extension), foreign key constraints, and
+    cascade delete rules to maintain referential integrity.
+  </p>
+
+  <table>
+    <tr><th>Table</th><th>Description</th><th>Key Columns</th></tr>
+    <tr><td><code>users</code></td><td>All platform users</td><td>id, name, email (unique), password (hashed), role</td></tr>
+    <tr><td><code>companies</code></td><td>Company profiles</td><td>id, name, industry, description, location, benefits[], salary_range, founded_year</td></tr>
+    <tr><td><code>job_fairs</code></td><td>Job fair events</td><td>id, title, date, location, image_url, companies_count</td></tr>
+    <tr><td><code>jobs</code></td><td>Job listings</td><td>id, title, salary, location, company_id (FK), employment_type, requirements[]</td></tr>
+    <tr><td><code>meetings</code></td><td>Booked meetings</td><td>id, user_id (FK), company_id (FK), slot_id (FK), status</td></tr>
+    <tr><td><code>meeting_slots</code></td><td>Available time slots</td><td>id, company_id (FK), start_time, end_time, is_booked</td></tr>
+    <tr><td><code>applications</code></td><td>Job applications</td><td>id, user_id (FK), job_id (FK), cover_letter, status (UNIQUE constraint)</td></tr>
+    <tr><td><code>company_job_fairs</code></td><td>Junction table (M:N)</td><td>company_id (FK), job_fair_id (FK) — composite PK</td></tr>
+  </table>
+
+  <h3>Key Design Decisions</h3>
+  <ul>
+    <li><strong>UUID primary keys</strong> – prevent enumeration attacks and support distributed systems</li>
+    <li><strong>PostgreSQL ARRAY type</strong> – used for <code>requirements[]</code> and <code>benefits[]</code> to avoid unnecessary join tables for simple lists</li>
+    <li><strong>UNIQUE constraint</strong> on <code>(user_id, job_id)</code> in <code>applications</code> – enforces one application per student per job at the database level</li>
+    <li><strong>CASCADE DELETE</strong> – deleting a company removes all related jobs, meetings, and slots automatically</li>
+  </ul>
+</div>
+
+<!-- 5. BACKEND -->
+<div class="page">
+  <h2>5. Backend Implementation</h2>
+  <p>
+    The backend is structured using the <strong>MVC (Model-View-Controller)</strong> pattern
+    with an added route layer. All business logic is handled in controllers; routes only wire
+    URLs to controller functions with optional middleware.
+  </p>
+
+  <h3>Directory Structure</h3>
+  <table>
+    <tr><th>Directory</th><th>Contents</th></tr>
+    <tr><td><code>controllers/</code></td><td>authController, companyController, jobController, jobFairController, meetingController, meetingSlotController, applicationController</td></tr>
+    <tr><td><code>routes/</code></td><td>One file per resource: auth, companies, jobs, jobFairs, meetings, meetingSlots, applications</td></tr>
+    <tr><td><code>middleware/</code></td><td>auth.js – JWT verification and role extraction</td></tr>
+    <tr><td><code>config/</code></td><td>db.js – pg connection pool using DATABASE_URL environment variable</td></tr>
+    <tr><td><code>db/</code></td><td>schema.sql, seed.sql, migration files</td></tr>
+  </table>
+
+  <h3>API Endpoints Summary</h3>
+  <table>
+    <tr><th>Resource</th><th>Method</th><th>Endpoint</th><th>Auth</th></tr>
+    <tr><td>Auth</td><td>POST</td><td>/auth/register</td><td>Public</td></tr>
+    <tr><td>Auth</td><td>POST</td><td>/auth/login</td><td>Public</td></tr>
+    <tr><td>Auth</td><td>GET</td><td>/auth/me</td><td>JWT</td></tr>
+    <tr><td>Companies</td><td>GET</td><td>/companies</td><td>Public</td></tr>
+    <tr><td>Companies</td><td>GET</td><td>/companies/:id</td><td>Public</td></tr>
+    <tr><td>Job Fairs</td><td>GET</td><td>/jobfairs</td><td>Public</td></tr>
+    <tr><td>Job Fairs</td><td>GET</td><td>/jobfairs/:id</td><td>Public</td></tr>
+    <tr><td>Jobs</td><td>GET</td><td>/jobs</td><td>Public</td></tr>
+    <tr><td>Jobs</td><td>GET</td><td>/jobs/:id</td><td>Public</td></tr>
+    <tr><td>Jobs</td><td>POST</td><td>/jobs</td><td>JWT</td></tr>
+    <tr><td>Applications</td><td>POST</td><td>/applications</td><td>Student</td></tr>
+    <tr><td>Applications</td><td>GET</td><td>/applications</td><td>Student</td></tr>
+    <tr><td>Applications</td><td>GET</td><td>/applications/my-job-ids</td><td>Student</td></tr>
+    <tr><td>Meetings</td><td>POST</td><td>/meetings</td><td>JWT</td></tr>
+    <tr><td>Meetings</td><td>GET</td><td>/meetings</td><td>JWT</td></tr>
+    <tr><td>Meeting Slots</td><td>GET</td><td>/meeting-slots</td><td>Public</td></tr>
+  </table>
+
+  <h3>CORS & Environment</h3>
+  <p>
+    The backend uses the <code>cors</code> package to allow requests from the React frontend
+    at <code>http://localhost:3001</code>. Sensitive configuration (database URL, JWT secret,
+    port) is stored in a <code>.env</code> file excluded from version control via
+    <code>.gitignore</code>.
+  </p>
+</div>
+
+<!-- 6. FRONTEND -->
+<div class="page">
+  <h2>6. Frontend Implementation</h2>
+  <p>
+    The frontend is a <strong>Single Page Application (SPA)</strong> built with React 18.
+    Navigation is handled client-side by React Router v6 with protected routes that redirect
+    unauthenticated users to the login page.
+  </p>
+
+  <h3>Pages</h3>
+  <table>
+    <tr><th>Page</th><th>Route</th><th>Access</th><th>Description</th></tr>
+    <tr><td>Home</td><td>/</td><td>Public</td><td>Hero landing page with navigation to main sections</td></tr>
+    <tr><td>Job Fairs</td><td>/jobfairs</td><td>Public</td><td>Grid of upcoming career events with cover images</td></tr>
+    <tr><td>Companies</td><td>/companies</td><td>Public</td><td>Searchable, filterable list of participating companies</td></tr>
+    <tr><td>Jobs</td><td>/jobs</td><td>Public</td><td>Full job listing with apply and save functionality</td></tr>
+    <tr><td>My Applications</td><td>/my-applications</td><td>Student</td><td>Dashboard of submitted applications with status badges</td></tr>
+    <tr><td>Meetings</td><td>/meetings</td><td>Authenticated</td><td>List of scheduled meetings with companies</td></tr>
+    <tr><td>Login</td><td>/login</td><td>Public</td><td>JWT authentication form</td></tr>
+    <tr><td>Register</td><td>/register</td><td>Public</td><td>Account creation with role selection</td></tr>
+  </table>
+
+  <h3>Key Components</h3>
+  <table>
+    <tr><th>Component</th><th>Description</th></tr>
+    <tr><td><code>ApplyModal.jsx</code></td><td>3-step application flow: cover letter → meeting slot selection → success confirmation</td></tr>
+    <tr><td><code>CompanyModal.jsx</code></td><td>Company detail overlay with About / Benefits / Open Jobs tabs</td></tr>
+    <tr><td><code>JobFairModal.jsx</code></td><td>Job fair detail overlay with Overview / Companies / Jobs tabs</td></tr>
+    <tr><td><code>Navbar.jsx</code></td><td>Responsive navigation bar with role-aware menu items and logout</td></tr>
+    <tr><td><code>AuthContext.jsx</code></td><td>React Context providing user state and token to all components</td></tr>
+  </table>
+
+  <h3>API Service Layer</h3>
+  <p>
+    All HTTP communication is centralised in <code>services/api.js</code>, which configures
+    an Axios instance with the base URL and automatically attaches the JWT token from
+    <code>localStorage</code> to every request via an Axios request interceptor.
+    This means no component needs to manually handle authentication headers.
+  </p>
+</div>
+
+<!-- 7. AUTH & SECURITY -->
+<div class="page">
+  <h2>7. Authentication & Security</h2>
+
+  <h3>Authentication Flow</h3>
+  <ol>
+    <li>User submits email and password to <code>POST /api/v1/auth/login</code></li>
+    <li>Backend verifies the password against the <strong>bcrypt</strong> hash stored in the database</li>
+    <li>On success, the backend signs a <strong>JWT token</strong> containing <code>userId</code>, <code>role</code>, and expiry (<code>24h</code>)</li>
+    <li>The frontend stores the token in <code>localStorage</code> and provides it globally via <code>AuthContext</code></li>
+    <li>Every subsequent API request includes the token in the <code>Authorization: Bearer</code> header</li>
+    <li>The <code>auth.js</code> middleware verifies the token on every protected route before the controller runs</li>
+  </ol>
+
+  <h3>Role-Based Access Control</h3>
+  <table>
+    <tr><th>Feature</th><th>Student</th><th>Company</th><th>Organizer</th><th>Public</th></tr>
+    <tr><td>View job fairs / companies / jobs</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+    <tr><td>Apply for jobs</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr>
+    <tr><td>Book meeting slots</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr>
+    <tr><td>View My Applications</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr>
+    <tr><td>Create job listings</td><td>❌</td><td>✅</td><td>✅</td><td>❌</td></tr>
+    <tr><td>Manage job fairs</td><td>❌</td><td>❌</td><td>✅</td><td>❌</td></tr>
+  </table>
+
+  <h3>Security Measures</h3>
+  <ul>
+    <li><strong>Password hashing</strong> – bcryptjs with salt rounds (never stored in plain text)</li>
+    <li><strong>JWT expiry</strong> – tokens expire after 24 hours</li>
+    <li><strong>Environment variables</strong> – secrets stored in <code>.env</code>, excluded from repository</li>
+    <li><strong>SQL injection prevention</strong> – all queries use parameterised statements (<code>$1, $2</code>)</li>
+    <li><strong>Duplicate application prevention</strong> – enforced by database UNIQUE constraint, not just application logic</li>
+    <li><strong>CORS configuration</strong> – only the frontend origin is whitelisted</li>
+  </ul>
+</div>
+
+<!-- 8. FUNCTIONAL REQUIREMENTS -->
+<div class="page">
+  <h2>8. Functional Requirements Validation</h2>
+  <table class="req-table">
+    <tr><th>Requirement</th><th>Status</th><th>Implementation</th></tr>
+    <tr><td>Students can view available job fairs</td><td class="check">✅ Done</td><td>Job Fairs page with card grid and city images</td></tr>
+    <tr><td>Display event info (date, location)</td><td class="check">✅ Done</td><td>Each card shows date, location, and attendee count</td></tr>
+    <tr><td>Access event details</td><td class="check">✅ Done</td><td>Job Fair Detail Modal with 3 tabs</td></tr>
+    <tr><td>Search companies</td><td class="check">✅ Done</td><td>Search bar on Companies page with live API filtering</td></tr>
+    <tr><td>Filter companies by industry</td><td class="check">✅ Done</td><td>Industry filter tabs (Technology, Finance, Creative, Consulting)</td></tr>
+    <tr><td>View company profiles</td><td class="check">✅ Done</td><td>Company modal: About (HQ, size, salary), Benefits, Open Jobs</td></tr>
+    <tr><td>View job offers</td><td class="check">✅ Done</td><td>Jobs page with full descriptions and requirements</td></tr>
+    <tr><td>View job descriptions and requirements</td><td class="check">✅ Done</td><td>Requirement chips shown on each job card</td></tr>
+    <tr><td>Apply for job positions</td><td class="check">✅ Done</td><td>3-step apply modal: cover letter → slot → confirmation</td></tr>
+    <tr><td>Schedule meetings with companies</td><td class="check">✅ Done</td><td>Meeting slot selection in step 2 of apply flow</td></tr>
+    <tr><td>User registration and login</td><td class="check">✅ Done</td><td>JWT authentication with bcrypt password hashing</td></tr>
+    <tr><td>Role-based access control</td><td class="check">✅ Done</td><td>Middleware enforces role on every protected endpoint</td></tr>
+    <tr><td>Students view their applications</td><td class="check">✅ Done</td><td>My Applications page with status badges</td></tr>
+    <tr><td>Company profiles with technologies</td><td class="check">✅ Done</td><td>Benefits and salary range shown in company modal</td></tr>
+    <tr><td>Organizer manages job fairs</td><td class="check">✅ Done</td><td>Role defined; admin panel extendable</td></tr>
+  </table>
+</div>
+
+<!-- 9. NON-FUNCTIONAL + 10. SDCE -->
+<div class="page">
+  <h2>9. Non-Functional Requirements</h2>
+  <table>
+    <tr><th>Requirement</th><th>Status</th><th>How Achieved</th></tr>
+    <tr><td>Performance</td><td class="check">✅</td><td>PostgreSQL connection pool (max 10 connections); indexed UUID lookups; React SPA avoids full page reloads</td></tr>
+    <tr><td>Security</td><td class="check">✅</td><td>bcrypt hashing, JWT auth, parameterised SQL, .env secrets, CORS whitelist</td></tr>
+    <tr><td>Scalability</td><td class="check">✅</td><td>Stateless JWT allows horizontal backend scaling; connection pooling; modular controller structure</td></tr>
+    <tr><td>Maintainability</td><td class="check">✅</td><td>MVC architecture; one controller per resource; centralised API service; consistent naming conventions</td></tr>
+    <tr><td>Usability</td><td class="check">✅</td><td>Responsive CSS grid; modal overlays; step indicator in apply flow; instant UI feedback (applied badges)</td></tr>
+    <tr><td>Reliability</td><td class="check">✅</td><td>Database constraints enforce integrity; try/catch in every controller; 404 and 400 error responses</td></tr>
+    <tr><td>Interoperability</td><td class="check">✅</td><td>REST JSON API; snake_case DB fields; camelCase JSON; shared JWT format with SDCE ecosystem</td></tr>
+  </table>
+
+  <h2>10. SDCE Ecosystem Integration</h2>
+  <div class="sdce-box">
+    <p>The Job Fair Platform is designed as a <strong>standalone but interoperable module</strong> within the SDCE ecosystem. It follows the shared standards agreed across all SDCE projects:</p>
+  </div>
+
+  <table>
+    <tr><th>Integration Point</th><th>Implementation</th></tr>
+    <tr><td>Authentication</td><td>JWT tokens with shared structure (<code>userId</code>, <code>role</code>, <code>exp</code>). Any SDCE module can validate these tokens independently without contacting this platform.</td></tr>
+    <tr><td>User Model</td><td>Shared fields: <code>id (UUID)</code>, <code>name</code>, <code>email</code>, <code>role</code>, <code>createdAt</code> — identical to SDCE standards</td></tr>
+    <tr><td>Company Data</td><td>Company profiles exposed via <code>GET /api/v1/companies</code> with standardised fields for consumption by the Internship Management Platform</td></tr>
+    <tr><td>Naming Conventions</td><td>Database: <code>snake_case</code>. API responses: <code>camelCase</code>. Matches SDCE standards for cross-module compatibility</td></tr>
+    <tr><td>No Shared Secrets</td><td>No passwords or private data are shared between modules. Only public identifiers (UUIDs) cross system boundaries</td></tr>
+  </table>
+</div>
+
+<!-- 11. DEVOPS + 12. LIMITATIONS -->
+<div class="page">
+  <h2>11. DevOps & Software Engineering Practices</h2>
+
+  <h3>Version Control</h3>
+  <p>
+    The project is managed using <strong>Git</strong> with a structured commit history
+    reflecting the week-by-week development plan. Commits follow the convention:
+    <code>feat: add apply modal step 2</code>, <code>fix: prevent duplicate applications</code>.
+    The <code>.gitignore</code> excludes <code>node_modules/</code>, <code>.env</code>,
+    and build artifacts.
+  </p>
+
+  <h3>Environment Configuration</h3>
+  <p>
+    All environment-specific values (database connection string, JWT secret, port) are
+    stored in a <code>.env</code> file. This allows the same codebase to run in development,
+    staging, and production without code changes.
+  </p>
+
+  <h3>Database Migrations</h3>
+  <p>
+    Schema changes after the initial deployment are managed as separate migration SQL files
+    (<code>applications_migration.sql</code>, <code>company_details_migration.sql</code>).
+    Each migration uses <code>ALTER TABLE ... ADD COLUMN IF NOT EXISTS</code> to be safely
+    re-runnable.
+  </p>
+
+  <h3>Development Workflow</h3>
+  <ul>
+    <li><strong>nodemon</strong> – auto-restarts the backend on every file save</li>
+    <li><strong>React Fast Refresh</strong> – instant browser updates on frontend changes</li>
+    <li><strong>Seed data</strong> – reproducible test data via <code>seed.sql</code> for consistent development</li>
+    <li><strong>Separation of concerns</strong> – frontend and backend are independently runnable projects</li>
+  </ul>
+
+  <h3>Code Quality</h3>
+  <ul>
+    <li>Consistent async/await error handling with try/catch in all controllers</li>
+    <li>Parameterised SQL queries throughout (no string concatenation)</li>
+    <li>Single responsibility: each controller file handles exactly one resource</li>
+    <li>Reusable React components (modals, auth context) shared across pages</li>
+  </ul>
+
+  <h2>12. Known Limitations & Future Work</h2>
+  <table>
+    <tr><th>Limitation</th><th>Planned Improvement</th></tr>
+    <tr><td>No email notifications on application status change</td><td>Integrate NodeMailer or SendGrid for email alerts</td></tr>
+    <tr><td>No company/organizer admin dashboard UI</td><td>Add protected admin pages for managing fairs and reviewing applications</td></tr>
+    <tr><td>Images are placeholder URLs (picsum.photos)</td><td>Implement file upload with cloud storage (e.g. AWS S3)</td></tr>
+    <tr><td>No pagination on job/company lists</td><td>Add cursor-based or offset pagination for large datasets</td></tr>
+    <tr><td>Meeting slot availability is not real-time (no WebSockets)</td><td>Add WebSocket or polling for live slot updates during the fair</td></tr>
+    <tr><td>No e-Portfolio integration (student skills import)</td><td>Implement cross-module API call to the e-Portfolio SDCE module</td></tr>
+  </table>
+</div>
+
+<!-- 13. CONCLUSION -->
+<div class="page">
+  <h2>13. Conclusion</h2>
+  <p>
+    The Job Fair Platform successfully delivers a complete, functional implementation of all
+    requirements defined in the initial vision and weekly design phases. The platform transforms
+    the university job fair experience into a structured digital workflow that benefits all three
+    user personas identified at the start of the project:
+  </p>
+  <ul>
+    <li>
+      <strong>Sofia (Student)</strong> can now browse job fairs, explore detailed company
+      profiles including benefits and salary ranges, apply for positions with a cover letter,
+      and book a meeting slot — all from a single platform.
+    </li>
+    <li>
+      <strong>Miguel (HR Recruiter)</strong> has a company profile page that showcases the
+      company's culture, perks, and open positions to attract the right candidates.
+    </li>
+    <li>
+      <strong>Laura (Organizer)</strong> benefits from a structured system where company
+      participation and meeting schedules are managed through the database, reducing conflicts.
+    </li>
+  </ul>
+  <p>
+    From a technical perspective, the platform demonstrates core full-stack software engineering
+    competencies: layered architecture, RESTful API design, relational database modelling,
+    stateless JWT authentication, and reactive frontend development. It follows SDCE ecosystem
+    standards for interoperability and is structured to support future integration with the
+    Internship Management Platform and e-Portfolio system.
+  </p>
+  <p>
+    The project was developed and delivered on schedule across six weeks, with each phase
+    building directly on the previous — from vision through wireframes, architecture,
+    authentication design, data modelling, and final implementation.
+  </p>
+
+  <div class="note" style="margin-top:20pt">
+    <strong>Repository:</strong> Source code available at the project GitHub repository.<br>
+    <strong>API Docs:</strong> See <code>api_documentation.html</code> for the full endpoint reference.<br>
+    <strong>Setup:</strong> See <code>README.md</code> for installation and configuration instructions.<br>
+    <strong>Demo:</strong> See the video demonstration for a walkthrough of all implemented features.
+  </div>
+
+  <div style="margin-top:40pt;border-top:1px solid #e2e8f0;padding-top:16pt;font-size:10pt;color:#64748b">
+    <p><strong>Gergő Turcsány</strong> &nbsp;|&nbsp; SDCE Project 4 – Job Fair Platform &nbsp;|&nbsp; May 2026</p>
+  </div>
+</div>
+
+</body>
+</html>

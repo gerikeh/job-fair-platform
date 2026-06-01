@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Job Fair Platform – Implementation Report</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', serif;
+    font-size: 11.5pt;
+    color: #1a1a1a;
+    background: #fff;
+    padding: 0;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 25mm 22mm 20mm 22mm;
+    page-break-after: always;
+  }
+
+  h1 { font-size: 22pt; color: #1a3a5c; margin-bottom: 6pt; font-weight: bold; }
+  h2 { font-size: 14pt; color: #1a3a5c; margin: 18pt 0 8pt; font-weight: bold; border-bottom: 1.5px solid #1a3a5c; padding-bottom: 3pt; }
+  h3 { font-size: 12pt; color: #1a3a5c; margin: 14pt 0 5pt; font-weight: bold; }
+  h4 { font-size: 11pt; color: #333; margin: 10pt 0 4pt; font-weight: bold; }
+
+  p { margin-bottom: 8pt; line-height: 1.65; }
+  ul { margin: 6pt 0 10pt 18pt; line-height: 1.65; }
+  li { margin-bottom: 3pt; }
+
+  .cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 260mm;
+    border-left: 6px solid #1a3a5c;
+    padding-left: 20mm;
+  }
+
+  .cover-title { font-size: 32pt; color: #1a3a5c; font-weight: bold; margin-bottom: 10pt; }
+  .cover-sub   { font-size: 14pt; color: #555; margin-bottom: 6pt; }
+  .cover-name  { font-size: 12pt; color: #1a3a5c; margin-top: 30pt; font-weight: bold; }
+  .cover-role  { font-size: 10pt; color: #777; }
+
+  .screenshot-box {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    background: #f8fafc;
+    padding: 10pt 14pt;
+    margin: 10pt 0 14pt;
+  }
+
+  .screenshot-placeholder {
+    border: 2px dashed #94a3b8;
+    border-radius: 5px;
+    background: #f1f5f9;
+    text-align: center;
+    padding: 30pt 10pt;
+    color: #64748b;
+    font-size: 10pt;
+    font-family: Arial, sans-serif;
+    margin-bottom: 8pt;
+  }
+
+  .screenshot-placeholder strong { display: block; font-size: 11pt; color: #334155; margin-bottom: 5pt; }
+
+  .feature-tag {
+    display: inline-block;
+    background: #1a3a5c;
+    color: #fff;
+    font-size: 9pt;
+    padding: 2pt 8pt;
+    border-radius: 3px;
+    font-family: Arial, sans-serif;
+    margin-bottom: 8pt;
+  }
+
+  .note {
+    background: #eff6ff;
+    border-left: 4px solid #1a3a5c;
+    padding: 8pt 12pt;
+    font-size: 10.5pt;
+    margin: 10pt 0;
+    border-radius: 0 4px 4px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10pt 0;
+    font-size: 10.5pt;
+  }
+  th {
+    background: #1a3a5c;
+    color: #fff;
+    padding: 6pt 10pt;
+    text-align: left;
+    font-family: Arial, sans-serif;
+    font-size: 10pt;
+  }
+  td { padding: 6pt 10pt; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  .toc-item { display: flex; justify-content: space-between; padding: 5pt 0; border-bottom: 1px dotted #cbd5e1; font-size: 11pt; }
+  .toc-item a { color: #1a3a5c; text-decoration: none; }
+
+  @media print {
+    body { padding: 0; }
+    .page { margin: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════ COVER PAGE ══════════════════════ -->
+<div class="page">
+  <div class="cover">
+    <div class="cover-title">Job-Fair Platform</div>
+    <div class="cover-sub">SDCE – Project 4 &nbsp;|&nbsp; Implementation Report</div>
+    <div class="cover-sub" style="margin-top:6pt;">Week 6 – User Interface & Feature Implementation</div>
+    <div class="cover-name">Gergő Turcsány</div>
+    <div class="cover-role">Made by</div>
+  </div>
+</div>
+
+<!-- ══════════════════════ TABLE OF CONTENTS ══════════════════════ -->
+<div class="page">
+  <h2>Table of Contents</h2>
+  <div style="margin-top:14pt;">
+    <div class="toc-item"><a>1. Introduction</a><span>3</span></div>
+    <div class="toc-item"><a>2. Job Fairs Page</a><span>3</span></div>
+    <div class="toc-item"><a>3. Job Fair Detail Modal</a><span>4</span></div>
+    <div class="toc-item"><a>4. Companies Page</a><span>5</span></div>
+    <div class="toc-item"><a>5. Company Detail Modal – About</a><span>6</span></div>
+    <div class="toc-item"><a>6. Company Detail Modal – Benefits</a><span>6</span></div>
+    <div class="toc-item"><a>7. Company Detail Modal – Open Jobs</a><span>7</span></div>
+    <div class="toc-item"><a>8. Jobs Page</a><span>7</span></div>
+    <div class="toc-item"><a>9. Apply Now – Cover Letter (Step 1)</a><span>8</span></div>
+    <div class="toc-item"><a>10. Apply Now – Meeting Slot Selection (Step 2)</a><span>9</span></div>
+    <div class="toc-item"><a>11. Apply Now – Confirmation (Step 3)</a><span>9</span></div>
+    <div class="toc-item"><a>12. My Applications Page</a><span>10</span></div>
+    <div class="toc-item"><a>13. Login & Register Pages</a><span>11</span></div>
+    <div class="toc-item"><a>14. Meetings Page</a><span>11</span></div>
+    <div class="toc-item"><a>15. Summary of Implemented Features</a><span>12</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════ 1. INTRODUCTION ══════════════════════ -->
+<div class="page">
+  <h2>1. Introduction</h2>
+  <p>
+    This report documents the final user interface implementation of the Job Fair Platform.
+    The platform is a full-stack web application built with <strong>React.js</strong> (frontend),
+    <strong>Node.js / Express</strong> (backend), and <strong>PostgreSQL</strong> (database).
+    Authentication is handled using <strong>JWT tokens</strong> with role-based access control
+    covering three roles: <em>Student</em>, <em>Company</em>, and <em>Organizer</em>.
+  </p>
+  <p>
+    The following sections present each major screen of the platform with a screenshot and
+    a detailed description of its functionality, supported requirements, and technical implementation.
+  </p>
+
+  <div class="note">
+    <strong>How to use this document:</strong> Replace each dashed placeholder below with a
+    browser screenshot of the corresponding page or modal. Screenshots should be taken at
+    <code>http://localhost:3001</code> with the application fully loaded.
+  </div>
+
+  <!-- ══════════════════════ 2. JOB FAIRS PAGE ══════════════════════ -->
+  <h2>2. Job Fairs Page</h2>
+  <span class="feature-tag">PUBLIC – All users</span>
+
+  <div class="screenshot-box">
+    <div class="screenshot-placeholder">
+      <strong>📷 SCREENSHOT – Job Fairs Page</strong>
+      Navigate to <code>http://localhost:3001/jobfairs</code> and take a screenshot showing all 4 job fair cards.
+    </div>
+  </div>
+
+  <h4>Description</h4>
+  <p>
+    The Job Fairs page is the main landing page of the platform. It displays all upcoming job fair
+    events in a two-column card grid. Each card presents the event visually with a high-quality
+    city cover image and key information below it.
+  </p>
+
+  <h4>Each card includes:</h4>
+  <ul>
+    <li><strong>Cover image</strong> – a representative photo of the host city</li>
+    <li><strong>Event title</strong> – e.g. "Berlin Tech Career Fair 2026"</li>
+    <li><strong>"Upcoming" badge</strong> – displayed in the top-right of the title row</li>
+    <li><strong>Short description</strong> – summarising what the event offers</li>
+    <li><strong>Date and location</strong> – formatted with calendar and pin icons</li>
+    <li><strong>Statistics</strong> – number of participating companies and expected attendees</li>
+    <li><strong>"View Details →" button</strong> – opens the Job Fair Detail Modal</li>
+  </ul>
+
+  <h4>Supported Functional Requirements:</h4>
+  <ul>
+    <li>The system must allow students to view available job fairs.</li>
+    <li>The system must display event information including date and location.</li>
+    <li>The system must allow users to access event details.</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════ 3. JOB FAIR DETAIL MODAL ══════════════════════ -->
+<div class="page">
+  <h2>3. Job Fair Detail Modal</h2>
+  <span class="feature-tag">PUBLIC – All users</span>
+
+  <div class="screenshot-box">
+    <div class="screenshot-placeholder">
+      <strong>📷 SCREENSHOT – Job Fair Detail Modal (Overview tab)</strong>
+      Click "View Details →" on any job fair card. Capture the modal showing the hero image, stats bar, and Overview tab with company chips.
+    </div>
+  </div>
+
+  <div class="screenshot-box">
+    <div class="screenshot-placeholder">
+      <strong>📷 SCREENSHOT – Job Fair Detail Modal (Jobs tab)</strong>
+      Click the "Jobs" tab inside the modal. Capture the list of available jobs for that fair.
+    </div>
+  </div>
+
+  <h4>Description</h4>
+  <p>
+    Clicking on any job fair card opens a full-screen overlay modal that presents the complete
+    details of the selected event. The modal is divided into three tabs:
+  </p>
+
+  <ul>
+    <li>
+      <strong>Overview</strong> – displays the full event description and a chip-row of all
+      participating company logos and names, allowing students to quickly identify
+      relevant employers.
+    </li>
+    <li>
+      <strong>Companies</strong> – a detailed list of all companies attending the fair,
+      including their industry, open position count, and logo.
+    </li>
+    <li>
+      <strong>Jobs</strong> – lists every job opportunity linked to this specific fair,
+      with location, salary, employment type, and a direct "Apply →" button that
+      launches the application flow without leaving the modal.
+    </li>
+  </ul>
+
+  <p>
+    At the top of the modal, a hero banner image and a statistics bar display the number of
+    companies, expected attendees, and open jobs at a glance.
+  </p>
+
+  <h4>Technical Notes:</h4>
+  <ul>
+    <li>The backend endpoint <code>GET /api/v1/jobfairs/:id</code> returns the fair data together with participating companies via a JOIN on the <code>company_job_fairs</code> junction table.</li>
+    <li>Jobs are filtered using <code>GET /api/v1/jobs?jobFairId=...</code>, which joins through <code>company_job_fairs</code> to return only jobs from companies attending that fair.</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════ 4. COMPANIES PAGE ══════════════════════ -->
+<div class="page">
+  <h2>4. Companies Page</h2>
+  <span class="feature-tag">PUBLIC – All users</span>
+
+  <div class="screenshot-box">
+    <div class="screenshot-placeholder">
+      <strong>📷 SCREENSHOT – Companies Page</strong>
+      Navigate to <code>http://localhost:3001/companies</code> and take a screenshot showing the search bar, filter tabs, and company cards in the 3-column grid.
+    </div>
+  </div>
+
+  <h4>Description</h4>
+  <p>
+    The Companies page allows students to explore all companies participating in the job fairs.
+    It features a real-time <strong>search bar</strong> and <strong>industry filter tabs</strong>
+    (All Industries / Technology / Finance / Creative / Consulting).
+  </p>
+
+  <h4>Each company card displays:</h4>
+  <ul>
+    <li><strong>Company logo</strong> – a consistent placeholder image seeded by company name</li>
+    <li><strong>Company name</strong> and an <strong>industry badge</strong></li>
+    <li><strong>Short description</strong> of the company's focus area</li>
+    <li><strong>Headquarters location</strong> – e.g. "📍 Berlin, Germany"</li>
+    <li><strong>Salary range</strong> – e.g. "💰 €55,000 – €120,000"</li>
+    <li><strong>Open positions count</strong></li>
+    <li><strong>"View Details" button</strong> and an external link icon</li>
+  </ul>
+
+  <h4>Supported Functional Requirements:</h4>
+  <ul>
+    <li>The system must allow students to search companies by name.</li>
+    <li>The system must allow filtering companies by industry.</li>
+    <li>The system must display company profiles and available job opportunities.</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════ 5–7. COMPANY DETAIL MODAL ══════════════════════ -->
+<div class="page">
+  <h2>5. Company Detail Modal – About Tab</h2>
+  <span class="feature-tag">PUBLIC – All users</span>
+
+  <div class="screenshot-box">
+    <div class="screenshot-placeholder">
+      <strong>📷 SCREENSHOT – Company Modal: About Tab</strong>
+      Click "View Details" on any company card. Capture the modal showing the logo, stats bar (Founded, Employees, Salary Range, Open Jobs) and the About info table.
+    </div>
+  </div>
+
+  <h4>Description</h4>
+  <p>
+    Clicking any company card opens a detailed company profile modal. At the top, a header
+    section shows the company logo, name, industry badge, and headquarters location.
+    Below that, a statistics bar provides four key facts at a glance:
+  </p>
+  <ul>
+    <li><strong>Founded</strong> – the year the company was established</li>
+    <li><strong>Employees</strong> – company size range (e.g. 500–1,000)</li>
+    <li><strong>Salary Range</strong> – the typical annual compensation offered</li>
+    <li><strong>Open Jobs</strong> – number of currently available positions</li>
+  </ul>
+  <p>
+    The <strong>About tab</strong> presents a full company description followed by a structured
+    information table covering headquarters, industry, founded year, company size,
+    salary range, and website.
+  </p>
+
+  <h2 style="margin-top:20pt;">6. Company Detail Modal – Benefits Tab</h2>
+
+  <div class="screenshot-box">
+    <div class="screenshot-placeholder">
+      <strong>📷 SCREENSHOT – Company Modal: Benefits Tab</strong>
+      Click the "Benefits" tab inside the company modal. Capture the grid of benefit cards with icons (e.g. Health Insurance 🏥, Stock Options 📈, Remote Work 🏠).
+    </div>
+  </div>
+
+  <h4>Description</h4>
+  <p>
+    The <strong>Benefits tab</strong> provides a visual grid of all employee perks and benefits
+    offered by the company. Each benefit is displayed as a card with a relevant emoji icon
+    and label. Examples include:
+  </p>
+  <ul>
+    <li>🏥 Health Insurance &nbsp;&nbsp; 📈 Stock Options &nbsp;&nbsp; 🏠 Remote Work</li>
+    <li>💪 Gym Membership &nbsp;&nbsp; 📚 Annual Learning Budget &nbsp;&nbsp; ✈️ Team Retreats</li>
+    <li>☕ Cafeteria &nbsp;&nbsp; 🚗 Company Car &nbsp;&nbsp; 🎁 Bonus Program</li>
+  </ul>
+  <p>
+    This section directly addresses one of the primary student persona goals: understanding
+    what a company offers beyond the salary before deciding to apply.
+  </p>
+</div>
+
+<!-- ══════════════════════ 7. COMPANY MODAL - JOBS ══════════════════════ -->
+<div class="page">
+  <h2>7. Company Detail Modal – Open Jobs Tab</h2>
+  <span class="feature-tag">PUBLIC – Students can apply directly</span>
+
+  <div class="screenshot-box">
+    <div class="screenshot-placeholder">
+      <strong>📷 SCREENSHOT – Company Modal: Jobs Tab</strong>
+      Click the "Open Jobs" tab inside the company modal. Capture the list of job rows showing title, salary, location, requirements chips, and the "Apply →" button.
+    </div>
+  </div>
+
+  <h4>Description</h4>
+  <p>
+    The <strong>Open Jobs tab</strong> lists all current job opportunities at the selected company.
+    Each job row displays:
+  </p>
+  <ul>
+    <li><strong>Job title</strong> with employment type badge (Full-time, Part-time, etc.)</li>
+    <li><strong>Location</strong> and <strong>salary</strong> with a green colour highlight</li>
+    <li><strong>Short job description</strong></li>
+    <li><strong>Key requirement chips</strong> – the first three requirements shown as compact tags</li>
+    <li><strong>"Apply →" button</strong> – opens the full three-step application flow</li>
+    <li>If already applied: a green <strong>"✓ Applied"</strong> badge and a disabled button</li>
+  </ul>
+
+  <!-- ══════════════════════ 8. JOBS PAGE ══════════════════════ -->
+  <h2 style="margin-top:22pt;">8. Jobs Page</h2>
+  <span class="feature-tag">PUBLIC – Students can apply</span>
+
+  <div class="screenshot-box">
+    <div class="screenshot-placeholder">
+      <strong>📷 SCREENSHOT – Jobs Page</strong>
+      Navigate to <code>http://localhost:3001/jobs</code>. Capture the full job listing showing cards with title, company, location, salary, requirements, "Apply Now", and "Save Job" buttons.
+    </div>
+  </div>
+
+  <h4>Description</h4>
+  <p>
+    The Jobs page presents all available job opportunities across all companies. Each job card includes:
+  </p>
+  <ul>
+    <li><strong>Job title</strong> and employment type badge</li>
+    <li><strong>Company name</strong> – clicking can navigate to the company detail</li>
+    <li><strong>Location, salary, and posting date</strong> (e.g. "Posted 3 days ago")</li>
+    <li><strong>Job description</strong> and up to 3 key requirements with a "+N more" indicator</li>
+    <li><strong>"Apply Now" button</strong> – opens the multi-step application modal</li>
+    <li><strong>"🔖 Save Job" button</strong> – toggles a bookmark saved in browser localStorage</li>
+    <li>If the student has already applied: a green highlighted card border, "✓ Applied" badge, and a disabled "Already Applied" button</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════ 9–11. APPLY MODAL ══════════════════════ -->
+<div class="page">
+  <h2>9. Apply Now – Step 1: Cover Letter</h2>
+  <span class="feature-tag">PROTECTED – Students only</span>
+
+  <div class="screenshot-box">
+    <div class="screenshot-placeholder">
+      <strong>📷 SCREENSHOT – Apply Modal: Step 1 (Cover Letter)</strong>
+      Click "Apply Now" on any job (must be logged in as a student). Capture the modal showing the 3-step indicator, the cover letter textarea, and the "Submit Application →" button.
+    </div>
+  </div>
+
+  <h4>Description</h4>
+  <p>
+    Clicking "Apply Now" on any job opens a multi-step application modal. The modal includes
+    a visual <strong>step indicator</strong> at the top showing the current progress (Step 1 of 3).
+  </p>
+  <p>
+    <strong>Step 1</strong> presents a cover letter textarea where the student writes a personalised
+    message to the company. The textarea includes a live character counter. Submitting calls
+    <code>POST /api/v1/applications</code> and saves the application with <em>pending</em> status.
+  </p>
+  <ul>
+    <li>If the user is not logged in: a login prompt is shown instead</li>
+    <li>If the user is not a student (e.g. company role): a warning message is shown</li>
+    <li>Duplicate applications are rejected by a database UNIQUE constraint</li>
+  </ul>
+
+  <h2 style="margin-top:20pt;">10. Apply Now – Step 2: Meeting Slot Selection</h2>
+
+  <div class="screenshot-box">
+    <div class="screenshot-placeholder">
+      <strong>📷 SCREENSHOT – Apply Modal: Step 2 (Meeting Slots)</strong>
+      After submitting the cover letter, capture Step 2 showing the available time slots grouped by date. If possible, click one slot to show it selected (dark background).
+    </div>
+  </div>
+
+  <h4>Description</h4>
+  <p>
+    After successfully submitting the application, the modal automatically advances to
+    <strong>Step 2</strong>: optional meeting scheduling.
+  </p>
+  <p>
+    The system loads all available (unbooked) meeting slots for the company from
+    <code>GET /api/v1/meeting-slots?companyId=...</code>. Slots are grouped by date and
+    displayed as clickable time buttons (e.g. "🕐 09:00 – 09:30"). The student selects a
+    preferred slot and clicks <strong>"📅 Book Selected Slot"</strong>, which calls
+    <code>POST /api/v1/meetings</code> and marks the slot as booked in the database.
+    The student may also click <strong>"Skip for now"</strong> to proceed without booking.
+  </p>
+</div>
+
+<!-- ══════════════════════ 11–12. CONFIRMATION + MY APPS ══════════════════════ -->
+<div class="page">
+  <h2>11. Apply Now – Step 3: Confirmation</h2>
+  <span class="feature-tag">PROTECTED – Students only</span>
+
+  <div class="screenshot-box">
+    <div class="screenshot-placeholder">
+      <strong>📷 SCREENSHOT – Apply Modal: Step 3 (Success)</strong>
+      After booking a slot (or skipping), capture the final step showing the 🎉 icon, "Application Submitted!" heading, and the meeting confirmation details if a slot was booked.
+    </div>
+  </div>
+
+  <h4>Description</h4>
+  <p>
+    <strong>Step 3</strong> is the success confirmation screen. It displays:
+  </p>
+  <ul>
+    <li>A 🎉 animated success icon</li>
+    <li>Confirmation that the application was submitted for the selected job and company</li>
+    <li>If a meeting was booked: a green confirmation card showing the booked date and time</li>
+    <li>A "Done" button to close the modal</li>
+  </ul>
+  <p>
+    After closing the modal, the job card is immediately updated with a green left border,
+    a "✓ Applied" badge, and the Apply button becomes disabled — providing instant visual
+    feedback without a page reload.
+  </p>
+
+  <h2 style="margin-top:22pt;">12. My Applications Page</h2>
+  <span class="feature-tag">PROTECTED – Students only</span>
+
+  <div class="screenshot-box">
+    <div class="screenshot-placeholder">
+      <strong>📷 SCREENSHOT – My Applications Page</strong>
+      Navigate to <code>http://localhost:3001/my-applications</code> while logged in as a student. Capture the list of submitted applications showing company logo, job title, status badge, and applied date.
+    </div>
+  </div>
+
+  <h4>Description</h4>
+  <p>
+    The My Applications page is a private dashboard accessible only to students. It displays
+    all job applications submitted by the logged-in user, fetched from
+    <code>GET /api/v1/applications</code>.
+  </p>
+  <p>
+    Each application card shows:
+  </p>
+  <ul>
+    <li><strong>Company logo</strong> alongside the job title and company name</li>
+    <li><strong>Job details</strong> – location, salary, employment type</li>
+    <li><strong>Status badge</strong> with colour coding:
+      <ul>
+        <li>⏳ <em>Pending</em> – yellow / amber</li>
+        <li>👀 <em>Reviewed</em> – blue</li>
+        <li>✅ <em>Accepted</em> – green</li>
+        <li>❌ <em>Rejected</em> – red</li>
+      </ul>
+    </li>
+    <li><strong>Application date</strong> – formatted as "May 7, 2026"</li>
+  </ul>
+  <p>
+    The page header shows the total number of applications submitted (e.g. "3 applications submitted").
+    If no applications exist, an empty-state message guides the student to browse jobs.
+  </p>
+</div>
+
+<!-- ══════════════════════ 13–14. LOGIN + MEETINGS ══════════════════════ -->
+<div class="page">
+  <h2>13. Login &amp; Register Pages</h2>
+  <span class="feature-tag">PUBLIC</span>
+
+  <div class="screenshot-box">
+    <div class="screenshot-placeholder">
+      <strong>📷 SCREENSHOT – Login Page</strong>
+      Navigate to <code>http://localhost:3001/login</code>. Capture the centered card with email/password fields and the Login button.
+    </div>
+  </div>
+
+  <div class="screenshot-box">
+    <div class="screenshot-placeholder">
+      <strong>📷 SCREENSHOT – Register Page</strong>
+      Navigate to <code>http://localhost:3001/register</code>. Capture the form with name, email, password fields, and the role dropdown (Student / Company / Organizer).
+    </div>
+  </div>
+
+  <h4>Description</h4>
+  <p>
+    The <strong>Login page</strong> allows existing users to authenticate with their email and
+    password. On success, the backend returns a JWT token which is stored in
+    <code>localStorage</code> and injected as a Bearer token in all subsequent API requests.
+  </p>
+  <p>
+    The <strong>Register page</strong> allows new users to create an account. The form collects
+    the user's full name, email address, password, and role. Passwords are hashed using
+    <strong>bcrypt</strong> before storage. The role selection determines what features the
+    user can access:
+  </p>
+  <ul>
+    <li><strong>Student</strong> – can apply for jobs, book meetings, view applications</li>
+    <li><strong>Company</strong> – can manage company profile and job listings</li>
+    <li><strong>Organizer</strong> – can manage job fairs and companies</li>
+  </ul>
+
+  <h2 style="margin-top:22pt;">14. Meetings Page</h2>
+  <span class="feature-tag">PROTECTED – Logged-in users</span>
+
+  <div class="screenshot-box">
+    <div class="screenshot-placeholder">
+      <strong>📷 SCREENSHOT – Meetings Page</strong>
+      Navigate to <code>http://localhost:3001/meetings</code> while logged in. Capture the list of scheduled meetings showing company name, date/time, and status badge.
+    </div>
+  </div>
+
+  <h4>Description</h4>
+  <p>
+    The Meetings page displays all scheduled meetings for the logged-in user.
+    Each meeting shows the company name, the scheduled date and time, and a status
+    badge (Pending / Confirmed / Cancelled). This page allows students to track their
+    upcoming interview slots booked during the application process.
+  </p>
+</div>
+
+<!-- ══════════════════════ 15. SUMMARY ══════════════════════ -->
+<div class="page">
+  <h2>15. Summary of Implemented Features</h2>
+
+  <table>
+    <tr>
+      <th>Feature</th>
+      <th>Role</th>
+      <th>Status</th>
+    </tr>
+    <tr><td>View job fairs with city images and stats</td><td>All</td><td>✅ Done</td></tr>
+    <tr><td>Job fair detail modal (companies + jobs)</td><td>All</td><td>✅ Done</td></tr>
+    <tr><td>Company list with search &amp; industry filter</td><td>All</td><td>✅ Done</td></tr>
+    <tr><td>Company detail modal (About, Benefits, Jobs)</td><td>All</td><td>✅ Done</td></tr>
+    <tr><td>Jobs page with requirements and save toggle</td><td>All</td><td>✅ Done</td></tr>
+    <tr><td>Apply for job – cover letter (Step 1)</td><td>Student</td><td>✅ Done</td></tr>
+    <tr><td>Book meeting slot (Step 2)</td><td>Student</td><td>✅ Done</td></tr>
+    <tr><td>Application confirmation (Step 3)</td><td>Student</td><td>✅ Done</td></tr>
+    <tr><td>My Applications dashboard with status badges</td><td>Student</td><td>✅ Done</td></tr>
+    <tr><td>Meetings page</td><td>All authenticated</td><td>✅ Done</td></tr>
+    <tr><td>JWT authentication (login / register)</td><td>All</td><td>✅ Done</td></tr>
+    <tr><td>Role-based access control</td><td>All</td><td>✅ Done</td></tr>
+    <tr><td>PostgreSQL database with 7 tables</td><td>Backend</td><td>✅ Done</td></tr>
+    <tr><td>REST API versioned at /api/v1/</td><td>Backend</td><td>✅ Done</td></tr>
+  </table>
+
+  <h2 style="margin-top:20pt;">Technical Stack Used</h2>
+  <table>
+    <tr><th>Layer</th><th>Technology</th></tr>
+    <tr><td>Frontend</td><td>React.js, React Router v6, Axios, CSS (custom)</td></tr>
+    <tr><td>Backend</td><td>Node.js, Express.js, JWT, bcryptjs</td></tr>
+    <tr><td>Database</td><td>PostgreSQL 18 with pgcrypto (UUID support)</td></tr>
+    <tr><td>Authentication</td><td>JWT Bearer tokens, bcrypt password hashing</td></tr>
+    <tr><td>State Management</td><td>React Context API (AuthContext)</td></tr>
+  </table>
+
+  <div class="note" style="margin-top:20pt;">
+    <strong>Note:</strong> All features shown in this report are fully functional and connected
+    to the live PostgreSQL database. The platform runs on
+    <code>http://localhost:3001</code> (frontend) and <code>http://localhost:5000</code> (backend API).
+  </div>
+</div>
+
+</body>
+</html>

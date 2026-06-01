@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Job Fair Platform – API Documentation</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
+  .sidebar{position:fixed;top:0;left:0;width:240px;height:100vh;background:#1e293b;overflow-y:auto;padding:20px 0;border-right:1px solid #334155}
+  .sidebar-logo{padding:16px 20px 24px;border-bottom:1px solid #334155;margin-bottom:12px}
+  .sidebar-logo h2{font-size:14px;color:#60a5fa;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .sidebar-logo p{font-size:11px;color:#64748b;margin-top:3px}
+  .sidebar a{display:block;padding:6px 20px;color:#94a3b8;font-size:13px;text-decoration:none;transition:all .15s}
+  .sidebar a:hover{color:#e2e8f0;background:#334155}
+  .sidebar a.section-header{color:#60a5fa;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-top:16px;padding-bottom:4px;cursor:default}
+  .sidebar a.section-header:hover{background:none}
+  .main{margin-left:240px;padding:40px 48px;max-width:960px}
+  h1{font-size:28px;font-weight:700;color:#f1f5f9;margin-bottom:8px}
+  .base-url{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:12px 18px;font-family:monospace;font-size:14px;color:#34d399;margin:20px 0 40px;display:inline-block}
+  h2{font-size:18px;font-weight:700;color:#60a5fa;margin:48px 0 20px;padding-bottom:10px;border-bottom:1px solid #334155}
+  h3{font-size:14px;font-weight:600;color:#f1f5f9;margin:28px 0 10px}
+  .endpoint{background:#1e293b;border:1px solid #334155;border-radius:10px;margin-bottom:20px;overflow:hidden}
+  .endpoint-header{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #334155}
+  .method{font-size:12px;font-weight:700;padding:4px 10px;border-radius:5px;font-family:monospace;letter-spacing:.04em;flex-shrink:0}
+  .GET   {background:#14532d;color:#86efac}
+  .POST  {background:#1e3a5f;color:#93c5fd}
+  .PUT   {background:#44200a;color:#fdba74}
+  .DELETE{background:#450a0a;color:#fca5a5}
+  .endpoint-path{font-family:monospace;font-size:14px;color:#e2e8f0}
+  .endpoint-desc{font-size:13px;color:#94a3b8;padding:0 18px 4px;margin-top:10px}
+  .endpoint-body{padding:14px 18px}
+  .label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#64748b;margin:14px 0 6px}
+  .label:first-child{margin-top:0}
+  .lock{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#fbbf24;background:#451a03;padding:3px 8px;border-radius:4px;margin-left:auto;flex-shrink:0}
+  pre{background:#0f172a;border:1px solid #1e293b;border-radius:6px;padding:12px 14px;font-family:monospace;font-size:12.5px;overflow-x:auto;line-height:1.6;color:#a5f3fc}
+  .param-table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
+  .param-table th{text-align:left;padding:7px 12px;background:#0f172a;color:#64748b;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+  .param-table td{padding:7px 12px;border-bottom:1px solid #1e293b;vertical-align:top}
+  .param-table td:first-child{color:#34d399;font-family:monospace;font-size:12px}
+  .param-table td:nth-child(2){color:#94a3b8;font-size:12px}
+  .required{color:#f87171;font-size:10px;margin-left:4px}
+  .optional{color:#64748b;font-size:10px;margin-left:4px}
+  .tag-student{background:#064e3b;color:#6ee7b7;font-size:11px;padding:2px 8px;border-radius:4px}
+  .tag-public{background:#1e3a5f;color:#93c5fd;font-size:11px;padding:2px 8px;border-radius:4px}
+  .tag-company{background:#44200a;color:#fdba74;font-size:11px;padding:2px 8px;border-radius:4px}
+  .tag-organizer{background:#3b0764;color:#d8b4fe;font-size:11px;padding:2px 8px;border-radius:4px}
+  .divider{height:1px;background:#1e293b;margin:16px 0}
+  .intro-card{background:#1e293b;border:1px solid #334155;border-left:4px solid #60a5fa;border-radius:8px;padding:16px 20px;margin-bottom:30px;font-size:13.5px;line-height:1.7;color:#cbd5e1}
+  .intro-card strong{color:#f1f5f9}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="sidebar-logo">
+    <h2>JobFair API</h2>
+    <p>v1.0 · SDCE Project 4</p>
+  </div>
+  <a class="section-header">Authentication</a>
+  <a href="#auth">Register / Login / Me</a>
+  <a class="section-header">Companies</a>
+  <a href="#companies">List & Detail</a>
+  <a class="section-header">Job Fairs</a>
+  <a href="#jobfairs">List & Detail</a>
+  <a class="section-header">Jobs</a>
+  <a href="#jobs">List, Detail, Create</a>
+  <a class="section-header">Applications</a>
+  <a href="#applications">Apply & List</a>
+  <a class="section-header">Meetings</a>
+  <a href="#meetings">Schedule & List</a>
+  <a class="section-header">Meeting Slots</a>
+  <a href="#slots">Slots Management</a>
+</div>
+
+<div class="main">
+  <h1>Job Fair Platform API</h1>
+  <div class="base-url">Base URL: http://localhost:5000/api/v1</div>
+
+  <div class="intro-card">
+    <strong>Authentication:</strong> Protected endpoints require a JWT Bearer token in the Authorization header.<br>
+    <code style="color:#34d399">Authorization: Bearer &lt;token&gt;</code><br><br>
+    <strong>Roles:</strong> <span class="tag-public">public</span> — no token required &nbsp;
+    <span class="tag-student">student</span> — student token required &nbsp;
+    <span class="tag-company">company</span> — company token required &nbsp;
+    <span class="tag-organizer">organizer</span> — organizer token required
+  </div>
+
+  <!-- ═══════════════ AUTH ═══════════════ -->
+  <h2 id="auth">Authentication</h2>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method POST">POST</span>
+      <span class="endpoint-path">/auth/register</span>
+      <span class="tag-public">public</span>
+    </div>
+    <p class="endpoint-desc">Create a new user account. Passwords are hashed with bcrypt before storage.</p>
+    <div class="endpoint-body">
+      <div class="label">Request Body</div>
+      <pre>{
+  "name":     "Sofia Kovacs",
+  "email":    "sofia@university.hu",
+  "password": "securepass",
+  "role":     "student"           // student | company | organizer
+}</pre>
+      <div class="label">Response 201</div>
+      <pre>{
+  "message": "User registered successfully",
+  "user": {
+    "id":    "uuid",
+    "name":  "Sofia Kovacs",
+    "email": "sofia@university.hu",
+    "role":  "student"
+  }
+}</pre>
+      <div class="label">Errors</div>
+      <pre>400 – Email already registered
+400 – Missing required fields
+400 – Invalid role</pre>
+    </div>
+  </div>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method POST">POST</span>
+      <span class="endpoint-path">/auth/login</span>
+      <span class="tag-public">public</span>
+    </div>
+    <p class="endpoint-desc">Authenticate and receive a JWT token valid for 24 hours.</p>
+    <div class="endpoint-body">
+      <div class="label">Request Body</div>
+      <pre>{
+  "email":    "sofia@university.hu",
+  "password": "securepass"
+}</pre>
+      <div class="label">Response 200</div>
+      <pre>{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "user": {
+    "id":    "uuid",
+    "name":  "Sofia Kovacs",
+    "email": "sofia@university.hu",
+    "role":  "student"
+  }
+}</pre>
+      <div class="label">Errors</div>
+      <pre>401 – Invalid email or password</pre>
+    </div>
+  </div>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="endpoint-path">/auth/me</span>
+      <span class="lock">🔒 Protected</span>
+    </div>
+    <p class="endpoint-desc">Return the currently authenticated user's profile.</p>
+    <div class="endpoint-body">
+      <div class="label">Response 200</div>
+      <pre>{
+  "id":        "uuid",
+  "name":      "Sofia Kovacs",
+  "email":     "sofia@university.hu",
+  "role":      "student",
+  "createdAt": "2026-05-07T14:23:00Z"
+}</pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════ COMPANIES ═══════════════ -->
+  <h2 id="companies">Companies</h2>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="endpoint-path">/companies</span>
+      <span class="tag-public">public</span>
+    </div>
+    <p class="endpoint-desc">List all companies. Supports search and industry filtering.</p>
+    <div class="endpoint-body">
+      <div class="label">Query Parameters</div>
+      <table class="param-table">
+        <tr><th>Param</th><th>Type</th><th>Description</th></tr>
+        <tr><td>search<span class="optional">optional</span></td><td>string</td><td>Filter by company name (case-insensitive partial match)</td></tr>
+        <tr><td>industry<span class="optional">optional</span></td><td>string</td><td>Filter by industry: Technology, Finance, Creative, Consulting</td></tr>
+      </table>
+      <div class="label">Response 200 – Array of Company</div>
+      <pre>[
+  {
+    "id":            "uuid",
+    "name":          "TechHub Berlin",
+    "industry":      "Technology",
+    "description":   "Leading European software development company...",
+    "location":      "Berlin, Germany",
+    "website":       "www.techhub-berlin.de",
+    "foundedYear":   2012,
+    "companySize":   "500–1,000",
+    "salaryRange":   "€55,000 – €120,000",
+    "benefits":      ["Health Insurance","Stock Options","Remote Work"],
+    "logoUrl":       "https://...",
+    "openPositions": 12
+  }
+]</pre>
+    </div>
+  </div>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="endpoint-path">/companies/:id</span>
+      <span class="tag-public">public</span>
+    </div>
+    <p class="endpoint-desc">Get a single company by UUID, including all detail fields and associated companies count.</p>
+    <div class="endpoint-body">
+      <div class="label">Response 200 – Company object (same structure as above)</div>
+      <div class="label">Errors</div>
+      <pre>404 – Company not found</pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════ JOB FAIRS ═══════════════ -->
+  <h2 id="jobfairs">Job Fairs</h2>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="endpoint-path">/jobfairs</span>
+      <span class="tag-public">public</span>
+    </div>
+    <p class="endpoint-desc">List all upcoming job fair events ordered by date.</p>
+    <div class="endpoint-body">
+      <div class="label">Response 200</div>
+      <pre>[
+  {
+    "id":             "uuid",
+    "title":          "Berlin Tech Career Fair 2026",
+    "description":    "Connect with leading tech companies...",
+    "date":           "2026-03-25",
+    "location":       "Berlin Congress Center, Germany",
+    "imageUrl":       "https://...",
+    "companiesCount": 85,
+    "attendeesCount": 2500
+  }
+]</pre>
+    </div>
+  </div>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="endpoint-path">/jobfairs/:id</span>
+      <span class="tag-public">public</span>
+    </div>
+    <p class="endpoint-desc">Get full details of a job fair including the list of participating companies.</p>
+    <div class="endpoint-body">
+      <div class="label">Response 200</div>
+      <pre>{
+  "id":       "uuid",
+  "title":    "Berlin Tech Career Fair 2026",
+  "date":     "2026-03-25",
+  "location": "Berlin Congress Center, Germany",
+  "companies": [
+    {
+      "id":           "uuid",
+      "name":         "TechHub Berlin",
+      "industry":     "Technology",
+      "logoUrl":      "https://...",
+      "openPositions": 12
+    }
+  ]
+}</pre>
+      <div class="label">Errors</div>
+      <pre>404 – Job fair not found</pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════ JOBS ═══════════════ -->
+  <h2 id="jobs">Jobs</h2>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="endpoint-path">/jobs</span>
+      <span class="tag-public">public</span>
+    </div>
+    <p class="endpoint-desc">List all jobs. Can be filtered by company or job fair.</p>
+    <div class="endpoint-body">
+      <div class="label">Query Parameters</div>
+      <table class="param-table">
+        <tr><th>Param</th><th>Type</th><th>Description</th></tr>
+        <tr><td>companyId<span class="optional">optional</span></td><td>UUID</td><td>Filter jobs by company</td></tr>
+        <tr><td>jobFairId<span class="optional">optional</span></td><td>UUID</td><td>Filter jobs by participating companies at a specific job fair</td></tr>
+      </table>
+      <div class="label">Response 200</div>
+      <pre>[
+  {
+    "id":             "uuid",
+    "title":          "Senior Software Engineer",
+    "description":    "Join our AI team...",
+    "salary":         "€70,000 - €95,000",
+    "location":       "Berlin, Germany",
+    "employmentType": "Full-time",
+    "requirements":   ["5+ years experience","Python","TensorFlow"],
+    "companyId":      "uuid",
+    "companyName":    "TechHub Berlin",
+    "industry":       "Technology",
+    "createdAt":      "2026-04-30T10:00:00Z"
+  }
+]</pre>
+    </div>
+  </div>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="endpoint-path">/jobs/:id</span>
+      <span class="tag-public">public</span>
+    </div>
+    <p class="endpoint-desc">Get a single job listing by ID.</p>
+    <div class="endpoint-body">
+      <div class="label">Errors</div>
+      <pre>404 – Job not found</pre>
+    </div>
+  </div>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method POST">POST</span>
+      <span class="endpoint-path">/jobs</span>
+      <span class="lock">🔒 Protected</span>
+      <span class="tag-company">company</span>
+    </div>
+    <p class="endpoint-desc">Create a new job listing for a company.</p>
+    <div class="endpoint-body">
+      <div class="label">Request Body</div>
+      <pre>{
+  "title":          "Junior Developer",
+  "description":    "Join our team...",
+  "salary":         "€45,000 - €60,000",
+  "location":       "Berlin, Germany",
+  "companyId":      "uuid",
+  "employmentType": "Full-time",
+  "requirements":   ["React","Node.js"]
+}</pre>
+      <div class="label">Response 201 – Created job object</div>
+      <div class="label">Errors</div>
+      <pre>400 – Title and companyId are required
+400 – Company does not exist</pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════ APPLICATIONS ═══════════════ -->
+  <h2 id="applications">Applications</h2>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method POST">POST</span>
+      <span class="endpoint-path">/applications</span>
+      <span class="lock">🔒 Protected</span>
+      <span class="tag-student">student</span>
+    </div>
+    <p class="endpoint-desc">Submit a job application with an optional cover letter. Duplicate applications are rejected.</p>
+    <div class="endpoint-body">
+      <div class="label">Request Body</div>
+      <pre>{
+  "jobId":       "uuid",
+  "coverLetter": "I am excited to apply for this position because..."
+}</pre>
+      <div class="label">Response 201</div>
+      <pre>{
+  "id":          "uuid",
+  "jobId":       "uuid",
+  "userId":      "uuid",
+  "coverLetter": "...",
+  "status":      "pending",
+  "createdAt":   "2026-05-07T15:30:00Z"
+}</pre>
+      <div class="label">Errors</div>
+      <pre>400 – jobId is required
+409 – Already applied to this job
+403 – Only students can apply</pre>
+    </div>
+  </div>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="endpoint-path">/applications</span>
+      <span class="lock">🔒 Protected</span>
+      <span class="tag-student">student</span>
+    </div>
+    <p class="endpoint-desc">Get all applications for the currently logged-in student, with full job and company details.</p>
+    <div class="endpoint-body">
+      <div class="label">Response 200</div>
+      <pre>[
+  {
+    "id":          "uuid",
+    "status":      "pending",
+    "coverLetter": "...",
+    "createdAt":   "2026-05-07T15:30:00Z",
+    "jobTitle":    "Senior Software Engineer",
+    "salary":      "€70,000 - €95,000",
+    "location":    "Berlin, Germany",
+    "companyName": "TechHub Berlin",
+    "logoUrl":     "https://..."
+  }
+]</pre>
+    </div>
+  </div>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="endpoint-path">/applications/my-job-ids</span>
+      <span class="lock">🔒 Protected</span>
+      <span class="tag-student">student</span>
+    </div>
+    <p class="endpoint-desc">Returns a flat array of job UUIDs the student has already applied to. Used for UI state (disabling Apply buttons).</p>
+    <div class="endpoint-body">
+      <div class="label">Response 200</div>
+      <pre>["uuid-job-1", "uuid-job-2", "uuid-job-3"]</pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MEETINGS ═══════════════ -->
+  <h2 id="meetings">Meetings</h2>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method POST">POST</span>
+      <span class="endpoint-path">/meetings</span>
+      <span class="lock">🔒 Protected</span>
+      <span class="tag-student">student</span>
+    </div>
+    <p class="endpoint-desc">Book a meeting slot with a company. The slot is marked as booked and cannot be reserved by another student.</p>
+    <div class="endpoint-body">
+      <div class="label">Request Body</div>
+      <pre>{
+  "companyId": "uuid",
+  "slotId":    "uuid"
+}</pre>
+      <div class="label">Response 201</div>
+      <pre>{
+  "id":        "uuid",
+  "userId":    "uuid",
+  "companyId": "uuid",
+  "slotId":    "uuid",
+  "date":      "2026-03-25T09:00:00Z",
+  "status":    "confirmed"
+}</pre>
+      <div class="label">Errors</div>
+      <pre>400 – companyId and slotId are required
+404 – Slot not found or already booked</pre>
+    </div>
+  </div>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="endpoint-path">/meetings</span>
+      <span class="lock">🔒 Protected</span>
+    </div>
+    <p class="endpoint-desc">Get all meetings for the logged-in user, with company name and scheduled time.</p>
+    <div class="endpoint-body">
+      <div class="label">Response 200</div>
+      <pre>[
+  {
+    "id":          "uuid",
+    "status":      "confirmed",
+    "date":        "2026-03-25T09:00:00Z",
+    "companyName": "TechHub Berlin",
+    "logoUrl":     "https://..."
+  }
+]</pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MEETING SLOTS ═══════════════ -->
+  <h2 id="slots">Meeting Slots</h2>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="endpoint-path">/meeting-slots</span>
+      <span class="tag-public">public</span>
+    </div>
+    <p class="endpoint-desc">Get available (unbooked) meeting slots. Filter by company to show slots for the apply flow.</p>
+    <div class="endpoint-body">
+      <div class="label">Query Parameters</div>
+      <table class="param-table">
+        <tr><th>Param</th><th>Type</th><th>Description</th></tr>
+        <tr><td>companyId<span class="optional">optional</span></td><td>UUID</td><td>Filter slots for a specific company</td></tr>
+      </table>
+      <div class="label">Response 200</div>
+      <pre>[
+  {
+    "id":        "uuid",
+    "companyId": "uuid",
+    "startTime": "2026-03-25T09:00:00Z",
+    "endTime":   "2026-03-25T09:30:00Z",
+    "isBooked":  false
+  }
+]</pre>
+    </div>
+  </div>
+
+  <div style="margin-top:60px;padding-top:20px;border-top:1px solid #334155;color:#475569;font-size:12px">
+    <p>Job Fair Platform API v1.0 &nbsp;·&nbsp; SDCE Project 4 &nbsp;·&nbsp; Gergő Turcsány &nbsp;·&nbsp; 2026</p>
+  </div>
+</div>
+
+</body>
+</html>

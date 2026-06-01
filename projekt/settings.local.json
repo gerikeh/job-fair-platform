@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(node --version)",
+      "PowerShell(npm --version)",
+      "PowerShell(Copy-Item \"c:\\\\Users\\\\gerib\\\\Documents\\\\!!!!!!!!!!!!!4beadadndo project in iformatics\\\\backend\\\\.env.example\" \"c:\\\\Users\\\\gerib\\\\Documents\\\\!!!!!!!!!!!!!4beadadndo project in iformatics\\\\backend\\\\.env\")",
+      "PowerShell(Get-Command psql -ErrorAction SilentlyContinue)",
+      "Read(//c/Program Files/PostgreSQL/**)",
+      "Read(//c//**)",
+      "PowerShell(netstat -ano)",
+      "PowerShell(Get-Process -Id 7744)",
+      "PowerShell(\\(Get-WmiObject Win32_Process -Filter \"ProcessId=7744\"\\).ExecutablePath)",
+      "Read(//c/Program Files/**)",
+      "PowerShell(cmd /c \"dir \"\"C:\\\\Program Files\\\\PostgreSQL\"\" /a\")",
+      "PowerShell(Get-Process -Id 31240)",
+      "PowerShell(\\(Get-WmiObject Win32_Process -Filter \"ProcessId=31240\"\\).ExecutablePath)"
+    ]
+  }
+}
